@@ -33,8 +33,8 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const reqHeaders = headers();
-    const reqCookies = cookies();
+    const reqHeaders = await headers();
+    const reqCookies = await cookies();
 
     // 1. Gather User Agent and IP address
     const userAgent = reqHeaders.get("user-agent") || "";

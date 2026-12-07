@@ -3,25 +3,10 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   poweredByHeader: false,
-  images: {
-    remotePatterns: [
-      {
-        protocol: 'https',
-        hostname: 'images.unsplash.com',
-        port: '',
-        pathname: '/**',
-      },
-      {
-        protocol: 'https',
-        hostname: 'ui-avatars.com',
-        port: '',
-        pathname: '/api/**',
-      },
-    ],
-  },
-  eslint: {
-    ignoreDuringBuilds: true,
-  },
+  // Uzak görsel kaynağı tanımlı değil: görsel iyileştirme (/_next/image) yalnızca sitenin kendi görsellerini işler.
+  // ESLint ayarı eslint.config.mjs'te; Next.js 16'dan beri derleme sırasında lint çalışmaz.
+  // Tarayıcı hedefi package.json'daki "browserslist" alanında. Next.js 16'nın varsayılanı Safari 16.4; hedef Safari 15.4'e
+  // indirildi, böylece iOS 15.4–16.3 kullanan eski iPhone'larda da sayfa JavaScript'i çalışır. CSS bu ayardan etkilenmez.
   // Kalıcı yönlendirmeler (308). Arama motorları eski adresin değerini yeni adrese taşır.
   async redirects() {
     return [

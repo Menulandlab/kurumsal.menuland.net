@@ -79,7 +79,6 @@ export function NumberTicker({
       cancelAnimationFrame(frame)
       el.textContent = format(value)
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [value, startValue, delay, duration, decimalPlaces])
 
   return (

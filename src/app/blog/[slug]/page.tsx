@@ -10,7 +10,8 @@ import { blogPosts } from "@/data/blog-posts";
 import { SITE_URL } from "@/lib/site";
 import { KURULUS_ID, SITE_ID, grafik, sayfaMetadata, tamAdres } from "@/lib/seo";
 
-type Params = { params: { slug: string } };
+// Next.js 15'ten beri rota parametreleri Promise olarak gelir; okunmadan önce beklenir.
+type Params = { params: Promise<{ slug: string }> };
 
 const getPost = (slug: string) => blogPosts.find((p) => p.slug === slug);
 
@@ -19,7 +20,8 @@ export async function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
-  const post = getPost(params.slug);
+  const { slug } = await params;
+  const post = getPost(slug);
   if (!post) return {};
 
   return sayfaMetadata({
@@ -47,8 +49,9 @@ const formatDate = (iso: string) =>
     timeZone: "Europe/Istanbul",
   });
 
-export default function BlogPostPage({ params }: Params) {
-  const post = getPost(params.slug);
+export default async function BlogPostPage({ params }: Params) {
+  const { slug } = await params;
+  const post = getPost(slug);
 
   if (!post) {
     notFound();

@@ -3,6 +3,9 @@ import { SITE_URL } from "@/lib/site";
 
 // Blog yazılarının RSS akışı. Metinler XML'e kaçışlanarak yazılır; "&" gibi bir karakter akışı bozmasın.
 
+// Next.js 15'ten beri GET rota işleyicileri varsayılan olarak her istekte çalışır. Akış derlemede bir kez üretilir.
+export const dynamic = "force-static";
+
 const xml = (metin: string) =>
   metin.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&apos;");
 

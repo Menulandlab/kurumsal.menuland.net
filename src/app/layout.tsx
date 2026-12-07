@@ -43,8 +43,10 @@ export const viewport: Viewport = {
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  // data-scroll-behavior: globals.css'teki yumuşak kaydırma yalnızca sayfa içi bağlantılarda çalışır;
+  // sayfadan sayfaya geçişte Next.js yeni sayfayı doğrudan en üstten açar.
   return (
-    <html lang="tr" className={jakarta.variable}>
+    <html lang="tr" className={jakarta.variable} data-scroll-behavior="smooth">
       <body>
         {/* Google Analytics ve Meta pikseli yalnızca çerez onayından sonra yüklenir (CookieConsent). */}
         <JsonLd veri={grafik(kurulusDugumu, siteDugumu)} />
