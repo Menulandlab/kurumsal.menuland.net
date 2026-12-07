@@ -1,13 +1,14 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { AnimatePresence, m } from "motion/react";
 import { Building2, Check, Minus, Phone } from "lucide-react";
 import { BorderBeam } from "@/components/ui/border-beam";
 import { Disclosure } from "@/components/site/disclosure";
 import { Reveal, SectionHeading } from "@/components/site/section";
 import { CtaLink } from "@/components/site/cta-link";
-import { basicFeatures, formatTRY, links, plans, premiumFeatures, whatsappLink, type Plan } from "@/lib/site";
+import { basicFeatures, formatTRY, links, plans, premiumFeatures, whatsappLink, type Plan, type WhatsappCode } from "@/lib/site";
 import { generateEventId, trackMetaEvent } from "@/utils/meta-pixel";
 import { cn } from "@/lib/utils";
 
@@ -93,7 +94,7 @@ function PlanCard({ plan, billing, delay }: { plan: Plan; billing: Billing; dela
       {plan.highlighted && (
         <>
           <BorderBeam size={120} duration={8} colorFrom="#ff9d6b" colorTo="#ff4d00" borderWidth={2} />
-          <span className="absolute -top-3 right-7 rounded-full bg-brand-600 px-3 py-1 text-xs font-bold text-white">
+          <span className="absolute -top-2.5 right-7 bg-white px-2 text-xs font-bold tracking-[0.14em] text-brand-700 uppercase">
             Önerilen
           </span>
         </>
@@ -231,11 +232,51 @@ function ComparisonTable() {
   );
 }
 
-export default function Pricing() {
+// Paket kartları, şube fiyatları, kurumsal satırı ve karşılaştırma tablosu. Ana sayfada ve /fiyatlar sayfasında aynı.
+export function PricingPanel({ whatsappKodu = "KRM-FIYAT" }: { whatsappKodu?: WhatsappCode }) {
   const [billing, setBilling] = useState<Billing>("monthly");
 
   return (
-    <section id="fiyatlar" aria-labelledby="fiyatlar-baslik" className="scroll-mt-20 bg-gradient-to-b from-white to-stone-50 py-20 sm:py-28">
+    <>
+      <div className="mt-10 flex justify-center">
+        <BillingToggle billing={billing} onChange={setBilling} />
+      </div>
+
+      <div className="mx-auto mt-12 grid max-w-4xl gap-6 lg:grid-cols-2">
+        {plans.map((p, i) => (
+          <PlanCard key={p.id} plan={p} billing={billing} delay={i * 0.08} />
+        ))}
+      </div>
+
+      <div className="mx-auto max-w-4xl">
+        <ChainPricing billing={billing} />
+
+        <Reveal className="mt-10 flex flex-col items-start justify-between gap-6 border-t border-stone-200 pt-8 sm:flex-row sm:items-center">
+          <div>
+            <h3 className="text-xl font-bold text-stone-900">6 ve üzeri şubeniz mi var?</h3>
+            <p className="mt-1.5 text-[15px] text-stone-600">Size özel fiyat ve destek planı hazırlayalım.</p>
+          </div>
+          <CtaLink href={whatsappLink(whatsappKodu)} variant="whatsapp" size="lg" className="shrink-0">
+            <Phone />
+            Bizimle görüşün
+          </CtaLink>
+        </Reveal>
+
+        <Reveal className="mt-8 rounded-3xl border border-stone-200 bg-white px-6 sm:px-8">
+          <Disclosure summary="Paketleri ayrıntılı karşılaştırın">
+            <div className="pb-6">
+              <ComparisonTable />
+            </div>
+          </Disclosure>
+        </Reveal>
+      </div>
+    </>
+  );
+}
+
+export default function Pricing() {
+  return (
+    <section id="fiyatlar" aria-labelledby="fiyatlar-baslik" className="scroll-mt-20 overflow-x-clip bg-gradient-to-b from-white to-stone-50 py-20 sm:py-28">
       <div className="container-page">
         <SectionHeading
           id="fiyatlar-baslik"
@@ -243,39 +284,14 @@ export default function Pricing() {
           title="Sabit fiyat, sürpriz yok"
           description="Masa sayınıza göre artmayan, komisyonsuz aylık abonelik. Taahhüt yok; istediğiniz zaman iptal edin."
         />
-
-        <div className="mt-10 flex justify-center">
-          <BillingToggle billing={billing} onChange={setBilling} />
-        </div>
-
-        <div className="mx-auto mt-12 grid max-w-4xl gap-6 lg:grid-cols-2">
-          {plans.map((p, i) => (
-            <PlanCard key={p.id} plan={p} billing={billing} delay={i * 0.08} />
-          ))}
-        </div>
-
-        <div className="mx-auto max-w-4xl">
-          <ChainPricing billing={billing} />
-
-          <Reveal className="mt-8 flex flex-col items-start justify-between gap-6 rounded-3xl bg-stone-950 p-6 text-white sm:flex-row sm:items-center sm:p-8">
-            <div>
-              <h3 className="text-xl font-bold">6 ve üzeri şubeniz mi var?</h3>
-              <p className="mt-1.5 text-[15px] text-stone-300">Size özel fiyat, entegrasyon ve destek planı hazırlayalım.</p>
-            </div>
-            <CtaLink href={whatsappLink("KRM-FIYAT")} variant="light" size="lg" className="shrink-0">
-              <Phone />
-              Bizimle görüşün
-            </CtaLink>
-          </Reveal>
-
-          <Reveal className="mt-8 rounded-3xl border border-stone-200 bg-white px-6 sm:px-8">
-            <Disclosure summary="Paketleri ayrıntılı karşılaştırın">
-              <div className="pb-6">
-                <ComparisonTable />
-              </div>
-            </Disclosure>
-          </Reveal>
-        </div>
+        <PricingPanel />
+        <p className="mt-10 text-center text-sm text-stone-600">
+          Ödeme koşulları ve şube fiyatlarının ayrıntısı için{" "}
+          <Link href="/fiyatlar" className="font-semibold text-brand-700 underline-offset-4 hover:underline">
+            fiyatlar sayfasına
+          </Link>{" "}
+          bakın.
+        </p>
       </div>
     </section>
   );

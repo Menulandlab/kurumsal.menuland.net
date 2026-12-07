@@ -17,6 +17,7 @@ import { PriceUpdateDemo, ViewsChart } from "@/components/home/feature-demos";
 import { Marquee } from "@/components/ui/marquee";
 import { Reveal, SectionHeading } from "@/components/site/section";
 import { cn } from "@/lib/utils";
+import { ALERJENLER } from "@/lib/urun";
 
 function Card({
   className,
@@ -53,14 +54,14 @@ function Card({
   );
 }
 
-const allergens = ["Gluten", "Süt", "Yumurta", "Fıstık", "Kabuklu yemiş", "Soya", "Susam", "Balık", "Kabuklular", "Hardal", "Kereviz", "Sülfit", "Acı bakla", "Yumuşakçalar"];
+const allergens = ALERJENLER;
 
 const extras = [
   { icon: Bell, label: "Garson çağırma bildirimi" },
   { icon: Building2, label: "Çok şubeli yönetim" },
   { icon: Ticket, label: "Etkinlik duyuruları" },
   { icon: Globe, label: "işletmeniz.menuland.net adresi" },
-  { icon: QrCode, label: "Masaya özel QR kodlar" },
+  { icon: QrCode, label: "Baskıya hazır QR kod" },
   { icon: Percent, label: "Toplu fiyat güncelleme" },
   { icon: Star, label: "Müşteri yorumlarını takip" },
 ];
@@ -80,11 +81,11 @@ export default function Features() {
           <Card
             className="lg:col-span-2"
             icon={QrCode}
-            title="QR menü, fiyat değişikliği anında"
+            title="QR menü, fiyatlar hep güncel"
             visual={<PriceUpdateDemo />}
           >
-            Menünüzü bir kez girin, masalara QR kodunu koyun. Fiyat veya ürün değiştiğinde menü bastırmadan tüm
-            masalarda anında güncellenir. Müşterinin uygulama indirmesine gerek yok.
+            Menünüzü bir kez girin, masalara QR kodunu koyun. Fiyat veya ürün değiştiğinde bütün masalardaki QR menü
+            güncellenir; kodu yeniden bastırmazsınız. Müşterinin uygulama indirmesine gerek yok.
           </Card>
 
           <Card
@@ -104,7 +105,7 @@ export default function Features() {
               </div>
             }
           >
-            Her ürüne alerjen, kalori ve porsiyon bilgisi ekleyin. Müşteriniz masada filtreleyerek güvenle seçsin.
+            Her ürüne alerjen, kalori ve porsiyon bilgisi ekleyin. Müşteriniz ürünün içeriğini sipariş vermeden önce okur.
           </Card>
 
           <Card
@@ -205,7 +206,7 @@ export default function Features() {
             {extras.map(({ icon: Icon, label }) => (
               <span
                 key={label}
-                className="inline-flex items-center gap-2 rounded-full border border-stone-200 bg-white px-4 py-2 text-sm font-medium text-stone-700"
+                className="inline-flex items-center gap-2 px-3 py-2 text-[15px] font-medium text-stone-700"
               >
                 <Icon className="size-4 text-brand-600" aria-hidden />
                 {label}

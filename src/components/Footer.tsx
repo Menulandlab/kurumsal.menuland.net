@@ -1,32 +1,40 @@
 import Image from "next/image";
 import Link from "next/link";
 import { contact, links, whatsappLink } from "@/lib/site";
+import { MEVZUAT_REHBERI } from "@/lib/sayfalar";
 import CookiePreferencesButton from "@/components/CookiePreferencesButton";
 
+// Altbilgi bütün sayfalarda aynı iç bağlantıları verir: ürün sayfaları, rehberler ve kurumsal sayfalar.
 const columns = [
   {
     title: "Ürün",
     items: [
-      { href: "/#ozellikler", label: "Özellikler" },
-      { href: "/#fiyatlar", label: "Fiyatlar" },
+      { href: "/qr-menu", label: "QR menü" },
+      { href: "/gel-al-siparis", label: "Gel-Al sipariş" },
+      { href: "/rezervasyon-sistemi", label: "Rezervasyon sistemi" },
+      { href: "/garson-cagirma-sistemi", label: "Garson çağırma" },
       { href: "/ozellikler", label: "Tüm özellikler" },
-      { href: "/hizmetler", label: "Hizmetler" },
-      { href: "/bolgeler", label: "Bölgeler" },
-      { href: "/ordu-qr-menu", label: "Ordu QR menü" },
+      { href: "/fiyatlar", label: "Fiyatlar" },
     ],
   },
   {
     title: "Kaynaklar",
     items: [
+      { href: "/sss", label: "Sık sorulan sorular" },
       { href: "/blog", label: "Blog" },
+      { href: MEVZUAT_REHBERI, label: "QR menü kuralları" },
       { href: "/indir", label: "Mobil uygulama" },
       { href: links.demoMenu, label: "Örnek QR menü" },
       { href: links.panel, label: "İşletme paneli" },
     ],
   },
   {
-    title: "Yasal",
+    title: "Kurumsal",
     items: [
+      { href: "/hakkimizda", label: "Hakkımızda" },
+      { href: "/iletisim", label: "İletişim" },
+      { href: "/hizmetler", label: "Hizmetler" },
+      { href: "/bolgeler", label: "Bölgeler" },
       { href: "/gizlilik-politikasi", label: "Gizlilik politikası" },
       { href: "/kullanim-sartlari", label: "Kullanım şartları" },
     ],
@@ -88,7 +96,7 @@ export default function Footer() {
                     <FooterLink href={item.href}>{item.label}</FooterLink>
                   </li>
                 ))}
-                {col.title === "Yasal" && (
+                {col.title === "Kurumsal" && (
                   <li>
                     <CookiePreferencesButton />
                   </li>

@@ -23,7 +23,16 @@ export type WhatsappCode =
   | "KRM-BOLGE2" // /bolgeler, alttaki buton
   | "KRM-ORDU1" // /ordu-qr-menu (Ordu açılış sayfası), üstteki buton
   | "KRM-ORDU2" // /ordu-qr-menu (Ordu açılış sayfası), alttaki buton
-  | "KRM-UZAKTAN"; // /bolgeler, "Uzaktan kurulum" bölümü (Ordu dışındaki işletmeler)
+  | "KRM-UZAKTAN" // /bolgeler, "Uzaktan kurulum" bölümü
+  | "KRM-FIYATLAR" // /fiyatlar
+  | "KRM-QRMENU" // /qr-menu
+  | "KRM-GELAL" // /gel-al-siparis
+  | "KRM-REZERVASYON" // /rezervasyon-sistemi
+  | "KRM-GARSON" // /garson-cagirma-sistemi
+  | "KRM-SSS" // /sss
+  | "KRM-ILETISIM" // /iletisim
+  | "KRM-HAKKIMIZDA" // /hakkimizda
+  | "KRM-BLOG"; // blog yazılarının sonundaki çağrı
 
 export function whatsappLink(code: WhatsappCode) {
   const text = `Merhaba, Menuland hakkında bilgi almak istiyorum.\n\n(Kod: ${code})`;
@@ -38,16 +47,17 @@ export const contact = {
   company: "MLD Yazılım",
 };
 
-// Kaynaklar:
-// - appStoreRating: App Store Türkiye herkese açık puanı, 23.11.2026'da 5,0 (13 değerlendirme).
-// - listedBusinesses: menuland.net'te yayında olan onaylı ve aktif işletmeler (API /businesses), 23.11.2026'da
-//   3.978; aşağı yuvarlanıp "+" ile yazılır. İşletme panelinin giriş ekranında da aynı sayı var.
-// - qrMenuViews: menuland_service veritabanı qr_menu_views, 1 Eylül–23 Kasım 2026, demo menüler hariç 31.603
-//   (demolarla 34.360); aşağı yuvarlanır. 17.10.2026'da 18.000 idi.
-// - orduVenues: yalnızca Ordu'ya özel sayfalarda (/bolgeler, /ordu-qr-menu); menuland_service veritabanı (17.10.2026).
+// Kaynaklar (depo herkese açık; iç kaynak adı ve ayrıntılı iç sayı yazılmaz):
+// - appStoreRating: App Store Türkiye'deki herkese açık puan, 23.11.2026'da 5,0 (13 değerlendirme); 7.12.2026'da aynı.
+// - googlePlayInstalls: Google Play'deki herkese açık indirme aralığı, 7.12.2026'da "1.000+".
+// - listedBusinesses: menuland.net'te yayında olan onaylı işletmeler, 23.11.2026; aşağı yuvarlanıp "+" ile yazılır.
+//   İşletme panelinin giriş ekranında da aynı sayı var.
+// - qrMenuViews: 1 Eylül–23 Kasım 2026 arasındaki QR menü görüntülemeleri, demo menüler hariç; aşağı yuvarlanır.
+// - orduVenues: yalnızca Ordu'ya özel sayfalarda (/bolgeler, /ordu-qr-menu) kullanılır (17.10.2026).
 export const stats = {
   appStoreRating: 5.0,
   appStoreRatingCount: 13,
+  googlePlayInstalls: "1.000+",
   listedBusinesses: 3900,
   orduVenues: 340,
   qrMenuViews: 31000,
@@ -119,6 +129,20 @@ export const plans: Plan[] = [
     features: ["Temel paketteki her şey", ...premiumFeatures],
   },
 ];
+
+// İsteğe bağlı QR masa standı paketi: A6 pleksi stant ile masaya özel numaralı QR kartının tasarımı ve baskısı.
+// Fiyatlar KDV dahil, stant başınadır; işletme panelindeki sipariş ekranıyla aynıdır (api.isletme
+// lib/product_orders.php, qrStandCatalog; 7.12.2026'da kontrol edildi). En az 5, en çok 100 adet.
+export const qrStand = {
+  minAdet: 5,
+  maxAdet: 100,
+  kademeler: [
+    { min: 5, max: 9, birimFiyat: 179 },
+    { min: 10, max: 19, birimFiyat: 159 },
+    { min: 20, max: 100, birimFiyat: 149 },
+  ],
+  kargoUcreti: 150,
+};
 
 export const formatTRY = (value: number) =>
   new Intl.NumberFormat("tr-TR", { maximumFractionDigits: 0 }).format(value) + " ₺";

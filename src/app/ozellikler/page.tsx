@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import type { LucideIcon } from "lucide-react";
 import {
@@ -16,7 +15,6 @@ import {
   Languages,
   Layers,
   Megaphone,
-  MessageCircle,
   MessageSquareText,
   MonitorSmartphone,
   Palette,
@@ -34,15 +32,19 @@ import {
 import { PageHeader } from "@/components/site/page-header";
 import { Reveal, SectionHeading } from "@/components/site/section";
 import { CtaLink } from "@/components/site/cta-link";
-import { formatTRY, links, plans, whatsappLink } from "@/lib/site";
+import { SayfaCagrisi } from "@/components/site/sayfa-cagrisi";
+import { formatTRY, links, plans } from "@/lib/site";
+import { sayfaMetadata } from "@/lib/seo";
 import { cn } from "@/lib/utils";
 
-export const metadata: Metadata = {
-  title: "Özellikler",
-  description:
-    "QR menü, masaya özel QR kodlar, 14 alerjen ve gramaj bilgisi, Gel-Al sipariş, rezervasyon, garson çağırma, kampanyalar, PuanLand ve çok şubeli yönetim: Menuland işletme panelinin tüm özellikleri.",
-  alternates: { canonical: "/ozellikler" },
-};
+const YOL = "/ozellikler";
+
+export const metadata = sayfaMetadata({
+  yol: YOL,
+  baslik: "QR Menü ve Restoran Paneli Özellikleri",
+  aciklama:
+    "QR menü, 6 dil, 14 alerjen, Gel-Al sipariş, rezervasyon, garson çağırma, kampanyalar ve çok şubeli yönetim: Menuland işletme panelinin tüm özellikleri.",
+});
 
 type Feature = {
   icon: LucideIcon;
@@ -75,8 +77,8 @@ const groups: FeatureGroup[] = [
       },
       {
         icon: Printer,
-        title: "Masaya özel QR kodlar",
-        text: "Masa 1, Teras 4, Bahçe 12 gibi her masa için ayrı kod üretin; PDF veya PNG olarak indirip dilediğiniz matbaada bastırın.",
+        title: "Baskıya hazır QR kod",
+        text: "Menünüzün QR kodunu PDF veya PNG olarak indirip dilediğiniz matbaada bastırın. Bütün masalarda aynı kod kullanılır; fiyat değişince yeniden bastırmanız gerekmez.",
       },
       {
         icon: ImageIcon,
@@ -90,8 +92,8 @@ const groups: FeatureGroup[] = [
       },
       {
         icon: Percent,
-        title: "Anında ve toplu fiyat güncelleme",
-        text: "Fiyatları tek tek ya da yüzde artış/indirimle toplu değiştirin. Yeni fiyat tüm masalarda hemen görünür.",
+        title: "Tek tek ya da toplu fiyat güncelleme",
+        text: "Fiyatları tek tek ya da yüzde artış ve indirimle toplu değiştirin. Yeni fiyat bütün masalardaki QR menüde görünür.",
       },
       {
         icon: EyeOff,
@@ -110,8 +112,8 @@ const groups: FeatureGroup[] = [
       },
       {
         icon: Languages,
-        title: "Yabancı dilde ürün bilgisi",
-        text: "Ürün ve kategori bilgilerini İngilizce gibi farklı dillerde de girin; yabancı misafirleriniz menünüzü rahatça okusun.",
+        title: "Altı dilde menü",
+        text: "Ürün ve kategori bilgilerini Türkçenin yanında İngilizce, Almanca, Fransızca, Rusça ve Arapça da girin. Müşteri menüyü kendi dilinde okur; çevirisi girilmeyen alan Türkçe görünür.",
       },
     ],
   },
@@ -129,7 +131,7 @@ const groups: FeatureGroup[] = [
       {
         icon: CalendarCheck,
         title: "Rezervasyon yönetimi",
-        text: "Online masa taleplerini panelden onaylayın ya da iptal edin; günün rezervasyonlarını tek listede görün.",
+        text: "Online masa taleplerini panelden onaylayın ya da reddedin; telefonla gelen rezervasyonları da aynı listeye ekleyin.",
         premium: true,
       },
       {
@@ -239,11 +241,7 @@ const jumpLinks = [
 ];
 
 function PremiumBadge() {
-  return (
-    <span className="inline-flex shrink-0 items-center rounded-md bg-brand-50 px-2 py-0.5 text-xs font-semibold text-brand-800 ring-1 ring-brand-200">
-      Premium
-    </span>
-  );
+  return <span className="text-xs font-bold tracking-[0.12em] text-brand-700 uppercase">Premium</span>;
 }
 
 function FeatureList({ items }: { items: Feature[] }) {
@@ -346,12 +344,9 @@ function AllergenSection() {
           </div>
           <div>
             <h3 className="text-base font-bold text-stone-900">İşaretleyebileceğiniz 14 alerjen</h3>
-            <ul className="mt-4 flex flex-wrap gap-2">
+            <ul className="mt-4 grid grid-cols-2 gap-x-6 sm:grid-cols-3">
               {allergens.map((a) => (
-                <li
-                  key={a}
-                  className="rounded-lg bg-amber-50 px-2.5 py-1.5 text-sm font-medium text-amber-900 ring-1 ring-amber-200/80"
-                >
+                <li key={a} className="border-b border-stone-200 py-2 text-[15px] text-stone-800">
                   {a}
                 </li>
               ))}
@@ -427,36 +422,6 @@ function PlansSection() {
   );
 }
 
-function PageCta() {
-  return (
-    <section aria-labelledby="ozellikler-cta-baslik" className="pb-20 sm:pb-28">
-      <div className="container-page">
-        <Reveal className="flex flex-col items-start justify-between gap-6 rounded-3xl bg-stone-950 p-6 text-white sm:p-8 lg:flex-row lg:items-center">
-          <div>
-            <h2 id="ozellikler-cta-baslik" className="text-xl font-bold sm:text-2xl">
-              Bu özellikleri kendi menünüzde deneyin
-            </h2>
-            <p className="mt-1.5 text-[15px] text-stone-300">
-              Hesabınızı açın, menünüzü girin, QR kodları masalara koyun. Takıldığınız yerde WhatsApp'tan yardımcı
-              oluyoruz.
-            </p>
-          </div>
-          <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:shrink-0">
-            <CtaLink href={links.panel} size="lg">
-              Hemen başlayın
-              <ArrowRight />
-            </CtaLink>
-            <CtaLink href={whatsappLink("KRM-OZELLIK")} variant="whatsapp" size="lg">
-              <MessageCircle />
-              WhatsApp'tan yazın
-            </CtaLink>
-          </div>
-        </Reveal>
-      </div>
-    </section>
-  );
-}
-
 export default function OzelliklerPage() {
   return (
     <>
@@ -465,6 +430,7 @@ export default function OzelliklerPage() {
         title="Menüden siparişe, işletmenizin ihtiyaç duyduğu her şey"
         description="Menuland işletme paneli; QR menünüzü, Gel-Al siparişlerinizi, rezervasyonlarınızı ve kampanyalarınızı tek yerden yönetmenizi sağlar. Aşağıda tüm özellikleri ve hangi pakette yer aldıklarını bulabilirsiniz."
         breadcrumb={[{ label: "Özellikler" }]}
+        path={YOL}
       >
         <div className="flex flex-col gap-3 sm:flex-row">
           <CtaLink href={links.panel} size="lg">
@@ -477,12 +443,12 @@ export default function OzelliklerPage() {
           </CtaLink>
         </div>
         <nav aria-label="Bu sayfada" className="mt-8">
-          <ul className="flex flex-wrap gap-2">
+          <ul className="flex flex-wrap gap-x-6">
             {jumpLinks.map((l) => (
               <li key={l.href}>
                 <a
                   href={l.href}
-                  className="inline-flex min-h-11 items-center rounded-full border border-stone-200 bg-white/80 px-4 text-sm font-medium text-stone-700 transition-colors hover:border-stone-300 hover:text-stone-900"
+                  className="inline-flex min-h-11 items-center text-sm font-semibold text-stone-700 underline decoration-stone-300 underline-offset-4 transition-colors hover:text-brand-700 hover:decoration-brand-600"
                 >
                   {l.label}
                 </a>
@@ -498,7 +464,11 @@ export default function OzelliklerPage() {
         <FeatureGroupSection key={g.id} group={g} index={i + 1} />
       ))}
       <PlansSection />
-      <PageCta />
+      <SayfaCagrisi
+        id="ozellikler-cta-baslik"
+        whatsappKodu="KRM-OZELLIK"
+        baslik="Bu özellikleri kendi menünüzde deneyin"
+      />
     </>
   );
 }

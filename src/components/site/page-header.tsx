@@ -1,22 +1,28 @@
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
+import { JsonLd } from "@/components/site/json-ld";
+import { grafik, kirintiDugumu, type Kirinti } from "@/lib/seo";
 
 // Alt sayfaların üst bölümü. İlk ekranda olduğu için animasyonsuz ve sunucuda görünür basılır.
+// Konum satırı (breadcrumb) verilirse aynı sıra yapısal veri olarak da basılır; path sayfanın kendi yoludur.
 export function PageHeader({
   eyebrow,
   title,
   description,
   breadcrumb,
+  path,
   children,
 }: {
   eyebrow?: string;
   title: React.ReactNode;
   description?: React.ReactNode;
-  breadcrumb?: { href?: string; label: string }[];
+  breadcrumb?: Kirinti[];
+  path?: string;
   children?: React.ReactNode;
 }) {
   return (
     <section className="relative isolate overflow-hidden border-b border-stone-200 bg-gradient-to-b from-brand-50/70 to-white">
+      {breadcrumb && <JsonLd veri={grafik(kirintiDugumu(breadcrumb, path))} />}
       <div
         aria-hidden
         className="absolute inset-0 -z-10 bg-[radial-gradient(#d6d3d1_1px,transparent_1px)] [background-size:22px_22px] [mask-image:radial-gradient(ellipse_60%_70%_at_50%_0%,#000_30%,transparent_100%)] opacity-60"

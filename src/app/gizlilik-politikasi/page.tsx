@@ -1,12 +1,14 @@
-import type { Metadata } from "next";
 import { PageHeader } from "@/components/site/page-header";
+import { sayfaMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Gizlilik Politikası",
-  description:
+const YOL = "/gizlilik-politikasi";
+
+export const metadata = sayfaMetadata({
+  yol: YOL,
+  baslik: "Gizlilik Politikası",
+  aciklama:
     "Menuland mobil uygulamasının kullanıcı verilerini nasıl topladığını, kullandığını, paylaştığını ve koruduğunu açıklayan gizlilik politikası.",
-  alternates: { canonical: "/gizlilik-politikasi" },
-};
+});
 
 export default function PrivacyPolicyPage() {
   return (
@@ -16,6 +18,7 @@ export default function PrivacyPolicyPage() {
         title="Gizlilik Politikası"
         description="Yürürlük Tarihi: 17.12.2023 · Son Güncelleme: 02.02.2025"
         breadcrumb={[{ label: "Gizlilik Politikası" }]}
+        path={YOL}
       />
 
       <div className="container-page py-12 sm:py-16">

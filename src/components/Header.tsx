@@ -9,13 +9,14 @@ import { CtaLink } from "@/components/site/cta-link";
 import { links } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
+// Üst menü gerçek sayfalara gider; ana sayfadaki bölüm bağlantıları (/#...) arama motoruna ayrı sayfa olarak görünmez.
 const nav = [
-  { href: "/#ozellikler", label: "Özellikler" },
-  { href: "/#nasil-calisir", label: "Nasıl çalışır" },
-  { href: "/#tasarruf", label: "Tasarruf" },
-  { href: "/#fiyatlar", label: "Fiyatlar" },
-  { href: "/#sss", label: "SSS" },
+  { href: "/qr-menu", label: "QR menü" },
+  { href: "/ozellikler", label: "Özellikler" },
+  { href: "/fiyatlar", label: "Fiyatlar" },
+  { href: "/sss", label: "SSS" },
   { href: "/blog", label: "Blog" },
+  { href: "/iletisim", label: "İletişim" },
 ];
 
 export default function Header() {
@@ -62,7 +63,7 @@ export default function Header() {
               <li key={item.href}>
                 <Link
                   href={item.href}
-                  aria-current={pathname === item.href ? "page" : undefined}
+                  aria-current={pathname === item.href || pathname.startsWith(`${item.href}/`) ? "page" : undefined}
                   className="rounded-lg px-3 py-2 text-sm font-medium text-stone-600 transition-colors hover:bg-stone-100 hover:text-stone-900 aria-[current=page]:text-stone-900"
                 >
                   {item.label}

@@ -1,12 +1,14 @@
-import type { Metadata } from "next";
 import { PageHeader } from "@/components/site/page-header";
+import { sayfaMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Kullanım Şartları",
-  description:
+const YOL = "/kullanim-sartlari";
+
+export const metadata = sayfaMetadata({
+  yol: YOL,
+  baslik: "Kullanım Şartları",
+  aciklama:
     "Menuland mobil uygulamasının kullanım şartları: hizmetin tanımı, kullanıcı ve işletme sorumlulukları, fikri mülkiyet ve uygulanacak hukuk.",
-  alternates: { canonical: "/kullanim-sartlari" },
-};
+});
 
 export default function TermsOfServicePage() {
   return (
@@ -16,6 +18,7 @@ export default function TermsOfServicePage() {
         title="Kullanım Şartları"
         description="Yürürlük Tarihi: 17.12.2023"
         breadcrumb={[{ label: "Kullanım Şartları" }]}
+        path={YOL}
       />
 
       <div className="container-page py-12 sm:py-16">

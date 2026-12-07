@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import type { LucideIcon } from "lucide-react";
 import {
   ArrowRight,
@@ -21,14 +20,18 @@ import {
 import { PageHeader } from "@/components/site/page-header";
 import { Reveal, SectionHeading } from "@/components/site/section";
 import { CtaLink } from "@/components/site/cta-link";
-import { contact, formatTRY, links, plans, whatsappLink } from "@/lib/site";
+import { SayfaCagrisi } from "@/components/site/sayfa-cagrisi";
+import { contact, links } from "@/lib/site";
+import { sayfaMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Hizmetler",
-  description:
-    "Restoran, kafe ve barlar için dijital QR menü, Gel-Al sipariş, garson çağırma, rezervasyon, kampanya ve istatistik hizmetleri. Kurulumda WhatsApp'tan destek.",
-  alternates: { canonical: "/hizmetler" },
-};
+const YOL = "/hizmetler";
+
+export const metadata = sayfaMetadata({
+  yol: YOL,
+  baslik: "QR Menü, Sipariş ve Rezervasyon Hizmetleri",
+  aciklama:
+    "Restoran, kafe ve barlar için QR menü, Gel-Al sipariş, garson çağırma, rezervasyon, kampanya ve istatistik hizmetleri. Kurulumda WhatsApp'tan destek.",
+});
 
 type Service = {
   icon: LucideIcon;
@@ -43,10 +46,10 @@ const services: Service[] = [
   {
     icon: QrCode,
     title: "Dijital QR menü",
-    text: "Basılı menünüzü masadaki QR koda taşıyın. Menünüzü panele bir kez girersiniz; fiyat, ürün ya da fotoğraf değiştiğinde tüm masalarda hemen güncellenir.",
+    text: "Menünüzü panele bir kez girersiniz, müşteriniz masadaki QR kodu okutarak açar. Fiyat, ürün ya da fotoğraf değiştiğinde bütün masalardaki QR menü güncellenir.",
     points: [
       "Uygulama indirmeden, telefon kamerasıyla açılır",
-      "Masaya özel QR kodlar, PDF veya PNG olarak",
+      "Menünüzün QR kodu, PDF veya PNG olarak",
       "Fiyat, 14 alerjen, kalori ve gramaj alanları",
       "Ürün bilgilerini yabancı dilde de girebilme",
     ],
@@ -67,7 +70,11 @@ const services: Service[] = [
     icon: CalendarCheck,
     title: "Rezervasyon yönetimi",
     text: "Online masa taleplerini panelden yönetin, günün doluluğunu tek ekranda görün.",
-    points: ["Online masa talepleri", "Panelden onaylama veya iptal", "Günün rezervasyonları tek listede"],
+    points: [
+      "Online masa talepleri",
+      "Panelden onaylama ya da not yazarak reddetme",
+      "Bekleyen, onaylanan ve reddedilen talepler ayrı sekmelerde",
+    ],
     premium: true,
   },
   {
@@ -81,7 +88,11 @@ const services: Service[] = [
     icon: BarChart3,
     title: "İstatistik ve müşteri yorumları",
     text: "Menünüzün nasıl kullanıldığını görün, müşterilerinizin ne düşündüğünü takip edin.",
-    points: ["Menü görüntülenme sayıları", "Ürün bazında ilgi", "Uygulamadaki yorum ve puanlar"],
+    points: [
+      "Temel pakette menü görüntülenme istatistikleri",
+      "Premium pakette gelişmiş raporlama",
+      "Premium pakette müşteri yorumları ve analizi",
+    ],
   },
 ];
 
@@ -89,12 +100,12 @@ const supportItems = [
   {
     icon: UserPlus,
     title: "Kendi kendinize kurulum",
-    text: "Panelden hesabınızı açın, menünüzü girin, QR kodları indirin. Teknik bilgi gerekmez; menünüzü aynı gün yayına alabilirsiniz.",
+    text: "Panelden hesabınızı açın, menünüzü girin, QR kodunuzu indirin. Teknik bilgi gerekmez; menünüz hazırsa aynı gün yayına alabilirsiniz.",
   },
   {
     icon: MessageCircle,
     title: "WhatsApp'tan kurulum yardımı",
-    text: "Menünüzü girerken ya da QR kodları hazırlarken takıldığınız her adımda WhatsApp'tan bize yazabilirsiniz.",
+    text: "Menünüzü girerken ya da QR kodunuzu hazırlarken takıldığınız her adımda WhatsApp'tan bize yazabilirsiniz. Menünüzü gönderirseniz panele biz gireriz; menü girişi şu an ücretsiz.",
   },
   {
     icon: Mail,
@@ -104,15 +115,15 @@ const supportItems = [
   {
     icon: Building2,
     title: "Zincir işletmelere özel plan",
-    text: "6 ve üzeri şubeniz varsa size özel fiyat, entegrasyon ve destek planı hazırlıyoruz.",
+    text: "6 ve üzeri şubeniz varsa size özel fiyat ve destek planı hazırlıyoruz.",
   },
 ];
 
 const reasons = [
   {
     icon: RefreshCw,
-    title: "Menü bastırmadan güncelleyin",
-    text: "Fiyat değiştiğinde ya da bir ürün tükendiğinde yeni baskı beklemezsiniz. Değişikliği panelde yaparsınız, QR menünüzde hemen görünür.",
+    title: "Masadaki kod hep aynı kalır",
+    text: "Fiyat değiştiğinde ya da bir ürün tükendiğinde değişikliği panelde yaparsınız; masadaki QR kodu yeniden bastırmazsınız. Kapıdaki fiyat listenizi de aynı fiyatlarla güncel tutun.",
   },
   {
     icon: BellRing,
@@ -132,26 +143,20 @@ const reasons = [
 ];
 
 function PremiumBadge() {
-  return (
-    <span className="inline-flex shrink-0 items-center rounded-md bg-brand-50 px-2 py-0.5 text-xs font-semibold text-brand-800 ring-1 ring-brand-200">
-      Premium
-    </span>
-  );
+  return <span className="shrink-0 text-xs font-bold tracking-[0.12em] text-brand-700 uppercase">Premium</span>;
 }
 
 function ServiceCard({ service }: { service: Service }) {
   const { icon: Icon, title, text, points, premium } = service;
   return (
-    <li className="flex flex-col rounded-3xl border border-stone-200 bg-white p-6 shadow-[0_1px_2px_rgba(28,25,23,0.04),0_8px_24px_-12px_rgba(28,25,23,0.12)] sm:p-7">
-      <div className="flex items-start justify-between gap-3">
-        <span className="flex size-11 items-center justify-center rounded-xl bg-brand-50 text-brand-700 ring-1 ring-brand-100">
-          <Icon className="size-5" aria-hidden />
-        </span>
+    <li className="flex flex-col border-t-2 border-stone-900 pt-5">
+      <div className="flex items-center justify-between gap-3">
+        <Icon className="size-6 text-brand-700" aria-hidden />
         {premium && <PremiumBadge />}
       </div>
       <h3 className="mt-4 text-lg font-bold text-stone-900">{title}</h3>
       <p className="mt-1.5 text-[15px] leading-relaxed text-stone-600">{text}</p>
-      <ul className="mt-5 space-y-2.5 border-t border-stone-100 pt-5 text-[15px] text-stone-700">
+      <ul className="mt-5 space-y-2.5 border-t border-stone-200 pt-5 text-[15px] text-stone-700">
         {points.map((p) => (
           <li key={p} className="flex gap-2.5">
             <Check className="mt-0.5 size-4.5 shrink-0 text-brand-600" aria-hidden />
@@ -163,38 +168,6 @@ function ServiceCard({ service }: { service: Service }) {
   );
 }
 
-function PageCta() {
-  const temel = plans.find((p) => p.id === "temel") ?? plans[0];
-  const premium = plans.find((p) => p.id === "premium") ?? plans[1];
-  return (
-    <section aria-labelledby="hizmetler-cta-baslik" className="py-20 sm:py-28">
-      <div className="container-page">
-        <Reveal className="flex flex-col items-start justify-between gap-6 rounded-3xl bg-stone-950 p-6 text-white sm:p-8 lg:flex-row lg:items-center">
-          <div>
-            <h2 id="hizmetler-cta-baslik" className="text-xl font-bold sm:text-2xl">
-              İşletmenizi bugün dijitale taşıyın
-            </h2>
-            <p className="mt-1.5 text-[15px] text-stone-300">
-              Temel paket {formatTRY(temel.monthly)}/ay, Premium paket {formatTRY(premium.monthly)}/ay. Taahhüt yok,
-              istediğiniz zaman iptal edebilirsiniz.
-            </p>
-          </div>
-          <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:shrink-0">
-            <CtaLink href={links.panel} size="lg">
-              Hemen başlayın
-              <ArrowRight />
-            </CtaLink>
-            <CtaLink href={whatsappLink("KRM-HIZMET")} variant="whatsapp" size="lg">
-              <MessageCircle />
-              WhatsApp'tan yazın
-            </CtaLink>
-          </div>
-        </Reveal>
-      </div>
-    </section>
-  );
-}
-
 export default function HizmetlerPage() {
   return (
     <>
@@ -203,6 +176,7 @@ export default function HizmetlerPage() {
         title="Restoran ve kafeniz için dijital hizmetler"
         description="QR menüden Gel-Al siparişe, rezervasyondan kampanyalara kadar işletmenizin dijital tarafını tek panelden yönetin. Kurulumda ve sonrasında yanınızdayız."
         breadcrumb={[{ label: "Hizmetler" }]}
+        path={YOL}
       >
         <div className="flex flex-col gap-3 sm:flex-row">
           <CtaLink href={links.panel} size="lg">
@@ -230,7 +204,7 @@ export default function HizmetlerPage() {
               Ayrı ayrı uygulamalara abone olmanız gerekmez. Hepsi aynı hesapla, aynı panelden çalışır.
             </p>
           </div>
-          <ul className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          <ul className="mt-12 grid gap-x-10 gap-y-12 md:grid-cols-2 lg:grid-cols-3">
             {services.map((s) => (
               <ServiceCard key={s.title} service={s} />
             ))}
@@ -238,7 +212,7 @@ export default function HizmetlerPage() {
         </div>
       </section>
 
-      <section aria-labelledby="destek-baslik" className="border-y border-stone-200 bg-stone-50 py-20 sm:py-24">
+      <section aria-labelledby="destek-baslik" className="border-y border-stone-200 py-20 sm:py-24">
         <div className="container-page grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
           <div className="lg:sticky lg:top-28 lg:self-start">
             <SectionHeading
@@ -266,12 +240,10 @@ export default function HizmetlerPage() {
             </Reveal>
           </div>
           <Reveal delay={0.05}>
-            <ul className="grid gap-5 sm:grid-cols-2">
+            <ul className="grid gap-x-10 gap-y-10 sm:grid-cols-2">
               {supportItems.map(({ icon: Icon, title, text }) => (
-                <li key={title} className="rounded-3xl border border-stone-200 bg-white p-6">
-                  <span className="flex size-10 items-center justify-center rounded-xl bg-brand-50 text-brand-700 ring-1 ring-brand-100">
-                    <Icon className="size-5" aria-hidden />
-                  </span>
+                <li key={title} className="border-t border-stone-300 pt-5">
+                  <Icon className="size-5 text-brand-700" aria-hidden />
                   <h3 className="mt-4 text-base font-bold text-stone-900">{title}</h3>
                   <p className="mt-1.5 text-[15px] leading-relaxed text-stone-600">{text}</p>
                 </li>
@@ -285,15 +257,15 @@ export default function HizmetlerPage() {
         <div className="container-page">
           <SectionHeading
             id="neden-baslik"
-            eyebrow="Neden dijital menü?"
-            title="Kâğıt menüden QR menüye geçince neler değişir?"
-            description="Dijital menü yalnızca basılı menünün ekrandaki kopyası değildir. Menünüzü, servisinizi ve müşterinizle iletişiminizi aynı yerden yönetmenizi sağlar."
+            eyebrow="Neden QR menü?"
+            title="QR menü işletmenize ne kazandırır?"
+            description="QR menü basılı fiyat listenizi tamamlar; menünüzü, servisinizi ve müşterinizle iletişiminizi aynı yerden yönetmenizi sağlar."
           />
           <Reveal className="mx-auto mt-12 max-w-5xl">
             <ul className="grid gap-x-10 gap-y-10 md:grid-cols-2">
               {reasons.map(({ icon: Icon, title, text }) => (
                 <li key={title} className="flex gap-4">
-                  <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-stone-900 text-brand-300">
+                  <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-[#FDCEAC] text-[#AD3300]">
                     <Icon className="size-5" aria-hidden />
                   </span>
                   <div>
@@ -307,7 +279,7 @@ export default function HizmetlerPage() {
         </div>
       </section>
 
-      <PageCta />
+      <SayfaCagrisi id="hizmetler-cta-baslik" whatsappKodu="KRM-HIZMET" baslik="İşletmenizi bugün dijitale taşıyın" />
     </>
   );
 }

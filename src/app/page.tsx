@@ -3,48 +3,40 @@ import ProofBar from "@/components/home/ProofBar";
 import Features from "@/components/home/Features";
 import HowItWorks from "@/components/home/HowItWorks";
 import AppReach from "@/components/home/AppReach";
-import RoiCalculator from "@/components/home/RoiCalculator";
 import Pricing from "@/components/home/Pricing";
-import Faq, { faqs } from "@/components/home/Faq";
+import Faq from "@/components/home/Faq";
 import FinalCta from "@/components/home/FinalCta";
-import { SITE_URL, plans } from "@/lib/site";
+import { JsonLd } from "@/components/site/json-ld";
+import { PANEL_ID, grafik, panelDugumu, sayfaDugumu, sayfaMetadata } from "@/lib/seo";
+import { plans } from "@/lib/site";
 
-const jsonLd = [
-  {
-    "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    name: "Menuland İşletme Paneli",
-    applicationCategory: "BusinessApplication",
-    operatingSystem: "Web",
-    url: SITE_URL,
-    offers: plans.map((p) => ({
-      "@type": "Offer",
-      name: `${p.name} Paket`,
-      price: p.monthly,
-      priceCurrency: "TRY",
-    })),
-  },
-  {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: faqs.map((f) => ({
-      "@type": "Question",
-      name: f.q,
-      acceptedAnswer: { "@type": "Answer", text: f.a },
-    })),
-  },
-];
+const BASLIK = "QR Menü ve Restoran Yönetim Paneli | Menuland İşletme";
+const temel = plans.find((p) => p.id === "temel")!;
+// "₺'den" yerine "TL'den": ek, okunuşa göre gelir (te-le-den).
+const ACIKLAMA = `Restoran, kafe ve barlar için QR menü: 6 dil, 14 alerjen, Gel-Al, rezervasyon ve garson çağırma tek panelde. Masa başına ücret yok, aylık ${temel.monthly} TL'den.`;
+
+export const metadata = sayfaMetadata({
+  yol: "/",
+  baslik: BASLIK,
+  tamBaslik: true,
+  aciklama: ACIKLAMA,
+  paylasimBasligi: "Menuland İşletme | Menünüz, siparişleriniz ve müşterileriniz tek panelde",
+});
+
+const jsonLd = grafik(
+  sayfaDugumu({ yol: "/", ad: BASLIK, aciklama: ACIKLAMA, hakkinda: PANEL_ID }),
+  panelDugumu()
+);
 
 export default function HomePage() {
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <JsonLd veri={jsonLd} />
       <Hero />
       <ProofBar />
       <Features />
       <HowItWorks />
       <AppReach />
-      <RoiCalculator />
       <Pricing />
       <Faq />
       <FinalCta />

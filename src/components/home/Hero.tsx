@@ -1,6 +1,5 @@
 import Image from "next/image";
 import { ArrowRight, BellRing, Check, QrCode, ShieldCheck } from "lucide-react";
-import { AnimatedShinyText } from "@/components/ui/animated-shiny-text";
 import { CtaLink } from "@/components/site/cta-link";
 import { links } from "@/lib/site";
 
@@ -19,18 +18,17 @@ export default function Hero() {
 
       <div className="container-page grid items-center gap-12 pt-10 pb-16 sm:pt-14 lg:grid-cols-[1.05fr_0.95fr] lg:gap-8 lg:pt-20 lg:pb-24">
         <div className="max-w-xl">
-          <div className="inline-flex items-center rounded-full border border-brand-200 bg-white/80 px-1 py-1 shadow-sm">
-            <span className="rounded-full bg-brand-600 px-2 py-0.5 text-xs font-bold text-white">QR menü</span>
-            <AnimatedShinyText className="mx-0 px-2.5 text-[13px] font-medium text-stone-700 [--shiny-width:120px]">
-              Fiyat listesi ve 14 alerjen bilgisi tek yerde
-            </AnimatedShinyText>
-          </div>
+          {/* Kutusuz üst etiket: ince çizgi ve harf aralıklı yazı. */}
+          <p className="flex items-center gap-3 text-xs font-bold tracking-[0.16em] text-brand-700 uppercase">
+            <span aria-hidden className="h-px w-8 bg-brand-600" />
+            Restoran, kafe ve barlar için QR menü
+          </p>
 
           <h1
             id="hero-baslik"
             className="mt-6 text-[2.5rem] leading-[1.06] font-extrabold tracking-tight text-stone-900 sm:text-6xl lg:text-[4rem]"
           >
-            Menünüz, siparişleriniz ve müşterileriniz{" "}
+            QR menünüz, siparişleriniz ve müşterileriniz{" "}
             <span className="relative whitespace-nowrap text-brand-600">
               tek panelde
               <svg
@@ -45,8 +43,8 @@ export default function Hero() {
           </h1>
 
           <p className="mt-6 text-lg leading-relaxed text-stone-600">
-            Menünüzü QR koda taşıyın, fiyatları tek tıkla tüm masalarda güncelleyin; Gel-Al siparişlerini,
-            rezervasyonları ve kampanyaları aynı ekrandan yönetin.
+            Menünüzü QR koda taşıyın; fiyatı panelde değiştirdiğinizde bütün masalardaki menü güncellenir. Gel-Al
+            siparişlerini, rezervasyonları ve kampanyaları aynı ekrandan yönetin.
           </p>
 
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">

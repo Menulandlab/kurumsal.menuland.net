@@ -69,7 +69,7 @@ const extras = [
   {
     icon: Heart,
     title: "Favorileriniz bir arada",
-    text: "Beğendiğiniz mekanları favorilere ekleyin, tekrar aradığınızda hemen bulun.",
+    text: "Beğendiğiniz işletmeleri favorilere ekleyin, tekrar aradığınızda hemen bulun.",
   },
 ];
 
@@ -95,7 +95,7 @@ export default function DownloadFeatures() {
           {showcases.map((s, i) => (
             <Reveal key={s.label} className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
               <div className={cn("max-w-xl", i % 2 === 1 && "lg:order-2")}>
-                <p className="inline-flex items-center gap-2 rounded-full bg-brand-50 px-3 py-1.5 text-sm font-semibold text-brand-800 ring-1 ring-brand-100">
+                <p className="inline-flex items-center gap-2 text-sm font-bold tracking-[0.12em] text-brand-700 uppercase">
                   <s.icon className="size-4" aria-hidden />
                   {s.label}
                 </p>

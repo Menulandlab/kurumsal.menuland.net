@@ -1,49 +1,23 @@
 import { Disclosure } from "@/components/site/disclosure";
 import { Reveal, SectionHeading } from "@/components/site/section";
+import Link from "next/link";
 import { contact } from "@/lib/site";
+import { sorular } from "@/data/sss";
 
-export const faqs = [
-  {
-    q: "Menuland nedir, işletmeme ne sağlar?",
-    a: "Menuland; restoran, kafe ve barların menüsünü QR menüye taşıyan, Gel-Al siparişi, rezervasyonu ve kampanyaları tek panelden yönetmeyi sağlayan bir işletme yazılımıdır. İşletmeniz ayrıca Menuland mobil uygulamasında da listelenir.",
-  },
-  {
-    q: "Fiyat etiketi ve alerjen düzenlemesine uygun mu?",
-    a: "Menuland menüsünde her ürün için fiyat, 14 alerjen uyarısı, kalori ve porsiyon gramajı alanları bulunur. Bu bilgileri girdiğinizde müşterileriniz masada QR kodu okutarak hepsini görebilir.",
-  },
-  {
-    q: "Müşterilerimin uygulama indirmesi gerekiyor mu?",
-    a: "Hayır. Masadaki QR kodu okutan müşteri, menüyü telefonunun kamerası veya tarayıcısıyla doğrudan açar.",
-  },
-  {
-    q: "Masalara özel QR kodu nasıl hazırlarım?",
-    a: "Paneldeki QR kod bölümünden masa sayınıza göre (Masa 1, Teras 4, Bahçe 12 gibi) kodlar üretip PDF veya PNG olarak indirebilir, istediğiniz matbaada bastırabilirsiniz.",
-  },
-  {
-    q: "Fiyatları ve tükenen ürünleri anında değiştirebilir miyim?",
-    a: "Evet. Fiyatları tek tek veya toplu yüzde artış/indirimle güncelleyebilir, tükenen ürünü tek tıkla gizleyip yeniden açabilirsiniz. Değişiklik tüm QR menülerde hemen görünür.",
-  },
-  {
-    q: "Gel-Al siparişleri bana nasıl ulaşır?",
-    a: "Müşteri uygulamadan sipariş verdiğinde açık olan panel ekranınızda sesli bildirim çalar. Siparişi onaylayıp tahmini hazırlık süresini belirlersiniz.",
-  },
-  {
-    q: "PuanLand nedir?",
-    a: "PuanLand, Menuland uygulamasının sadakat puanıdır. Müşteriler yorum, rezervasyon gibi işlemlerle puan kazanır ve puanlarını işletmelerin kampanyalarında kullanır.",
-  },
-  {
-    q: "Temel ve Premium paket arasındaki fark nedir?",
-    a: "Temel paket (349 ₺/ay) sınırsız ürün, QR menü, garson çağırma ile hesap isteme bildirimleri ve temel istatistikleri içerir. Premium paket (649 ₺/ay) bunlara ek olarak rezervasyon, kampanya ve etkinlik yönetimi, gelişmiş raporlama ve öncelikli destek sunar.",
-  },
-  {
-    q: "Yıllık ödemede indirim var mı?",
-    a: "Evet, yıllık ödemede %20 indirim uygulanır. Temel paket yıllık 3.350 ₺ (aylık 279 ₺'ye denk), Premium paket yıllık 6.230 ₺ (aylık 519 ₺'ye denk) olarak tek seferde ödenir.",
-  },
-  {
-    q: "Taahhüt var mı, nasıl iptal ederim?",
-    a: "Taahhüt yok. Aboneliğinizi istediğiniz zaman iptal edebilirsiniz; ödediğiniz dönemin sonuna kadar tüm özellikleri kullanmaya devam edersiniz.",
-  },
-];
+// Sorular src/data/sss.ts'ten seçilir. Yapısal veri (FAQPage) yalnızca /sss sayfasında basılır.
+export const faqs = sorular(
+  "menuland-nedir",
+  "uygulama-gerekir-mi",
+  "masa-qr-kodu",
+  "qr-yasal",
+  "fiyat-guncelleme",
+  "menu-dilleri",
+  "alerjen-kalori",
+  "gel-al-nasil",
+  "temel-premium-fark",
+  "yillik-indirim",
+  "taahhut-iptal"
+);
 
 export default function Faq() {
   return (
@@ -57,7 +31,11 @@ export default function Faq() {
             title="Aklınıza takılanlar"
             description={
               <>
-                Burada cevabını bulamadığınız her soru için{" "}
+                Paketler, ödeme, kurulum ve destekle ilgili bütün sorular{" "}
+                <Link href="/sss" className="font-semibold text-brand-700 underline underline-offset-4 hover:text-brand-800">
+                  sık sorulan sorular
+                </Link>{" "}
+                sayfasında. Cevabını bulamadığınız sorular için{" "}
                 <a href={`mailto:${contact.supportEmail}`} className="font-semibold text-brand-700 underline underline-offset-4 hover:text-brand-800">
                   {contact.supportEmail}
                 </a>{" "}

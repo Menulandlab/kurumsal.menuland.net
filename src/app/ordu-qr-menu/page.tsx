@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, MessageCircle, Star } from "lucide-react";
@@ -6,7 +5,9 @@ import { PageHeader } from "@/components/site/page-header";
 import { Reveal, SectionHeading } from "@/components/site/section";
 import { CtaLink } from "@/components/site/cta-link";
 import { Disclosure } from "@/components/site/disclosure";
+import { JsonLd } from "@/components/site/json-ld";
 import { SITE_URL, contact, formatTRY, links, plans, stats, whatsappLink } from "@/lib/site";
+import { KURULUS_ID, PANEL_ID, grafik, sayfaDugumu, sayfaMetadata, sssDugumu } from "@/lib/seo";
 import { cn } from "@/lib/utils";
 
 // Ordu açılış sayfası: "Ordu QR menü" arayan işletme sahipleri için.
@@ -19,26 +20,7 @@ const TITLE = "Ordu QR Menü ve Dijital Menü";
 const DESCRIPTION =
   "Ordu'daki restoran ve kafelere QR menüyü yerinde kuruyoruz. İşletmeniz dijital menüsüyle birlikte Menuland uygulamasında Ordululara da görünür.";
 
-export const metadata: Metadata = {
-  title: TITLE,
-  description: DESCRIPTION,
-  alternates: { canonical: PATH },
-  openGraph: {
-    title: `${TITLE} | Menuland İşletme`,
-    description: DESCRIPTION,
-    url: PATH,
-    siteName: "Menuland",
-    images: [{ url: "/img/og-image.png", width: 1200, height: 630, alt: "Menuland İşletme Paneli" }],
-    locale: "tr_TR",
-    type: "website",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: `${TITLE} | Menuland İşletme`,
-    description: DESCRIPTION,
-    images: ["/img/og-image.png"],
-  },
-};
+export const metadata = sayfaMetadata({ yol: PATH, baslik: TITLE, aciklama: DESCRIPTION });
 
 // Panel ve uygulama birlikte: işletme Menuland'e girer, Ordulu onu uygulamada bulur, işletme sonucu panelde görür.
 const steps = [
@@ -64,7 +46,7 @@ const steps = [
 const panelFeatures = [
   {
     title: "Dijital menü ve QR kod",
-    text: "Menünüz masadaki QR kodla telefonun kamerasında açılır. Fiyat ya da ürün değiştiğinde menü bastırmadan bütün masalarda hemen güncellenir.",
+    text: "Menünüz masadaki QR kodla telefonun kamerasında açılır. Fiyat ya da ürün değiştiğinde bütün masalardaki QR menü güncellenir; masadaki kodu yeniden bastırmazsınız.",
   },
   {
     title: "Çok dilli menü",
@@ -123,8 +105,8 @@ const setupSteps = [
     text: "Ürün adlarını ve fiyatları ekranda birlikte kontrol ederiz. Alerjen ve içerik bilgileri sizin verdiğiniz bilgilere göre girilir.",
   },
   {
-    title: "QR kodları masalarınıza yerleştiririz.",
-    text: "Her masa için ayrı QR kod hazırlanır. Basılı QR standı isterseniz panelden sipariş verebilirsiniz; Ordu'da stantlar kurulumla birlikte elden teslim edilir.",
+    title: "QR kodunuzu masalarınıza yerleştiririz.",
+    text: "Menünüzün QR kodunu panelden PDF ya da PNG olarak indirirsiniz. Basılı QR standı isterseniz panelden sipariş verebilirsiniz; Ordu'da stantlar kurulumla birlikte elden teslim edilir.",
   },
   {
     title: "Paneli telefonunuzda birlikte kullanmaya başlarız.",
@@ -162,21 +144,19 @@ const faqs = [
   },
 ];
 
-// Yapılandırılmış veri: hizmet, sayfa yolu ve sorular. Puan ya da yorum verisi bilerek eklenmez.
-const jsonLd = [
+// Yapısal veri: sayfa, hizmet ve sorular tek @graph içinde. Konum satırı (BreadcrumbList) PageHeader'dan gelir.
+// Puan ya da yorum verisi bilerek eklenmez.
+const jsonLd = grafik(
+  sayfaDugumu({ yol: PATH, ad: `${TITLE} | Menuland İşletme`, aciklama: DESCRIPTION, hakkinda: `${PAGE_URL}#hizmet` }),
   {
-    "@context": "https://schema.org",
     "@type": "Service",
+    "@id": `${PAGE_URL}#hizmet`,
     name: "Ordu QR menü ve dijital menü",
     serviceType: "QR menü ve restoran işletme paneli",
     description: DESCRIPTION,
     url: PAGE_URL,
-    provider: {
-      "@type": "Organization",
-      name: "Menuland",
-      legalName: contact.company,
-      url: SITE_URL,
-    },
+    provider: { "@id": KURULUS_ID },
+    isRelatedTo: { "@id": PANEL_ID },
     areaServed: {
       "@type": "AdministrativeArea",
       name: "Ordu",
@@ -204,28 +184,11 @@ const jsonLd = [
         priceCurrency: "TRY",
         unitCode: "MON",
       },
-      url: `${SITE_URL}/#fiyatlar`,
+      url: `${SITE_URL}/fiyatlar`,
     })),
   },
-  {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Ana sayfa", item: SITE_URL },
-      { "@type": "ListItem", position: 2, name: "Hizmet bölgeleri", item: `${SITE_URL}/bolgeler` },
-      { "@type": "ListItem", position: 3, name: "Ordu", item: PAGE_URL },
-    ],
-  },
-  {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: faqs.map((f) => ({
-      "@type": "Question",
-      name: f.q,
-      acceptedAnswer: { "@type": "Answer", text: f.a },
-    })),
-  },
-];
+  sssDugumu(faqs, PATH)
+);
 
 const textLink =
   "inline-flex min-h-11 items-center gap-1.5 font-semibold text-brand-700 underline-offset-4 hover:text-brand-800 hover:underline";
@@ -236,13 +199,14 @@ export default function OrduPage() {
 
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <JsonLd veri={jsonLd} />
 
       <PageHeader
         eyebrow="Ordu QR menü"
         title="Ordu'da QR menüye geçin, Ordulular sizi uygulamada da bulsun"
         description="Dijital menünüz masadaki QR kodla açılır ve fiyatlarınızı panelden tek yerden güncellersiniz. İşletmeniz aynı zamanda Menuland uygulamasında menüsüyle birlikte listelenir. Kurulumu Ordu'da işletmenize gelerek yapıyoruz."
         breadcrumb={[{ href: "/bolgeler", label: "Hizmet bölgeleri" }, { label: "Ordu" }]}
+        path={PATH}
       >
         <div className="flex flex-col gap-3 sm:flex-row">
           <CtaLink href={whatsappLink("KRM-ORDU1")} variant="whatsapp" size="lg">
@@ -406,7 +370,7 @@ export default function OrduPage() {
 
           <Reveal delay={0.05} className="lg:pt-16">
             <dl className="flex flex-col-reverse gap-2 border-t border-stone-300 pt-6">
-              <dt className="text-[15px] text-stone-600">Ordu'da Menuland'de listelenen mekan</dt>
+              <dt className="text-[15px] text-stone-600">Ordu'da Menuland'de listelenen işletme</dt>
               <dd className="text-6xl font-extrabold tracking-tight text-stone-900 tabular-nums">{orduVenues}</dd>
             </dl>
             <p className="mt-6 text-[15px] leading-relaxed text-stone-600">

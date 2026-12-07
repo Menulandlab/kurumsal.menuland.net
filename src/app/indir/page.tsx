@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { Star } from "lucide-react";
@@ -6,23 +5,23 @@ import { PageHeader } from "@/components/site/page-header";
 import { Reveal } from "@/components/site/section";
 import { cn } from "@/lib/utils";
 import { links, stats } from "@/lib/site";
+import { sayfaMetadata } from "@/lib/seo";
 import DownloadFeatures, { StoreRedirect } from "./DownloadFeatures";
 
-export const metadata: Metadata = {
-  title: "Menuland Uygulamasını İndirin",
-  description:
-    "Menuland mobil uygulamasıyla restoran ve kafeleri keşfedin, menülere göz atın, Gel-Al sipariş verin ve PuanLand ile puan kazanın. iPhone ve Android için ücretsiz.",
-  alternates: { canonical: "/indir" },
-};
+const YOL = "/indir";
+
+export const metadata = sayfaMetadata({
+  yol: YOL,
+  baslik: "Menuland Uygulamasını İndirin",
+  aciklama:
+    "Menuland uygulamasıyla restoran ve kafeleri keşfedin, menülere bakın, Gel-Al sipariş verin ve PuanLand puanı kazanın. iPhone ve Android için ücretsiz.",
+});
 
 const rating = stats.appStoreRating.toLocaleString("tr-TR", { minimumFractionDigits: 1 });
 
-// Rozetlerin zemini siyah; koyu bölümde kenarı görünsün diye ince bir çerçeve eklenir.
-function StoreBadges({ className, onDark = false }: { className?: string; onDark?: boolean }) {
-  const linkClass = cn(
-    "rounded-[7px] transition-transform hover:-translate-y-0.5",
-    onDark && "ring-1 ring-white/30"
-  );
+// Mağaza rozetleri (mağazaların kendi siyah rozetleri).
+function StoreBadges({ className }: { className?: string }) {
+  const linkClass = "rounded-[7px] transition-transform hover:-translate-y-0.5";
   return (
     <div className={cn("flex flex-wrap items-center gap-3", className)}>
       <a
@@ -54,6 +53,8 @@ export default function DownloadPage() {
         eyebrow="Menuland mobil uygulaması"
         title="Şehrin lezzet haritası cebinizde"
         description="Menuland'deki restoran ve kafeleri keşfedin, menülere göz atın, Gel-Al sipariş verin ve PuanLand ile puan kazanın. iPhone ve Android için ücretsiz."
+        breadcrumb={[{ label: "Uygulamayı indirin" }]}
+        path={YOL}
       >
         <div className="flex flex-col gap-8 md:flex-row md:items-center md:gap-10">
           <div>
@@ -83,25 +84,21 @@ export default function DownloadPage() {
 
       <DownloadFeatures />
 
-      <section aria-labelledby="indir-cta-baslik" className="px-4 pb-20 sm:px-6 sm:pb-28">
-        <Reveal className="relative isolate mx-auto max-w-6xl overflow-hidden rounded-[2rem] bg-stone-950 px-6 py-14 text-center sm:px-12 sm:py-20">
-          <div
-            aria-hidden
-            className="absolute inset-0 -z-10 bg-[radial-gradient(rgba(255,255,255,0.08)_1px,transparent_1px)] [background-size:22px_22px] [mask-image:radial-gradient(ellipse_60%_60%_at_50%_40%,#000_30%,transparent_100%)]"
-          />
-          <div aria-hidden className="absolute -bottom-24 left-1/2 -z-10 size-96 -translate-x-1/2 rounded-full bg-brand-500/20 blur-3xl" />
-          <h2 id="indir-cta-baslik" className="text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
+      {/* Kapanış bandı: açık şeftali zemin, kutusuz; koyu zemin kullanılmaz. */}
+      <section aria-labelledby="indir-cta-baslik" className="border-y border-[#FDCEAC] bg-[#FDCEAC]/45 py-16 sm:py-20">
+        <Reveal className="container-page text-center">
+          <h2 id="indir-cta-baslik" className="text-3xl font-extrabold tracking-tight text-stone-900 sm:text-4xl">
             Menuland'i ücretsiz indirin
           </h2>
-          <p className="mx-auto mt-4 max-w-xl text-lg text-stone-300">
+          <p className="mx-auto mt-4 max-w-xl text-lg text-stone-700">
             iPhone'da App Store'dan, Android telefonlarda Google Play'den indirebilirsiniz.
           </p>
-          <StoreBadges onDark className="mt-8 justify-center" />
-          <p className="mt-10 text-sm text-stone-300">
+          <StoreBadges className="mt-8 justify-center" />
+          <p className="mt-10 text-sm text-stone-700">
             İşletme sahibi misiniz?{" "}
             <Link
               href="/"
-              className="inline-flex min-h-11 items-center font-semibold text-white underline decoration-brand-400 underline-offset-4 hover:decoration-white"
+              className="inline-flex min-h-11 items-center font-semibold text-stone-900 underline decoration-[#D63F00] underline-offset-4 hover:decoration-stone-900"
             >
               İşletmenizi Menuland'e ekleyin
             </Link>
